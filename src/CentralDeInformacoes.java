@@ -1,12 +1,18 @@
 import Exceptions.CamposVaziosException;
 import Exceptions.ContaNaoEncontradaException;
 import Exceptions.PalavrasIndisponiveisException;
-
 import javax.swing.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Random;
-
+/**
+ * Representa uma Central de Informações no Programa
+ * <p>
+ *      Serve para buscar informações de todas as classes principais do programa
+ * </p>
+ * @author Miguel de Carvalho Chaves e Claudiedson Klebson Santos da Silva
+ * @version 1.0
+ */
 public class CentralDeInformacoes {
     ArrayList<Jogador> jogadores = new ArrayList<Jogador> ();
     ArrayList<Palavra> palavras = new ArrayList<Palavra>();

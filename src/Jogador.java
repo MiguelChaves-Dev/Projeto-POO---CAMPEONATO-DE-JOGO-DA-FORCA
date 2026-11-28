@@ -1,6 +1,14 @@
 import javax.swing.*;
 import java.util.ArrayList;
 
+/**
+ * Representa um Jogador no programa
+ * <p>
+ *     Essa classe é responsável por gerenciar as informações e características de um jogador no programa.
+ * </p>
+ * @author Miguel de Carvalho Chaves
+ * @version 1.0
+ */
 public class Jogador {
     private String login;
     private String senha;

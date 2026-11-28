@@ -1,6 +1,13 @@
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-
+/**
+ * Representa uma Palavra no Programa
+ * <p>
+ *     Essa classe é responsável por gerenciar todas as informações de uma palavra
+ * </p>
+ * @author Miguel de Carvalho Chaves e Claudiedson Klebson Santos da Silva
+ * @version 1.1
+ */
 public class Palavra {
     private String palavra;
     private String dica;

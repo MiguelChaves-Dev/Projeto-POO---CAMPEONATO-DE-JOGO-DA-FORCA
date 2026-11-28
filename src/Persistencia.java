@@ -2,6 +2,15 @@ import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.DomDriver;
 import java.io.*;
 
+/**
+ * Responsável pela Persistência de dados
+ * <p>
+ *     Principal responsável pela persistência de dados no programa, armazena todas as informações
+ *     em um arquivo ".xml".
+ * </p>
+ * @author Miguel de Carvalho Chaves
+ * @version 1.0
+ */
 public class Persistencia {
     private XStream xstream;
     private File arquivo = new File("central.xml");

@@ -3,6 +3,16 @@ import Exceptions.CamposVaziosException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Representa a Forca durante o Jogo
+ * <p>
+ *     Essa classe é a principal responsável pelo funcionamento do jogo, tendo ações como
+ *     mostrar a palavra oculta, representada por "_" em cada caractere dessa palavra, definir se o
+ *     palpite foi certo ou errado, entre outras.
+ * </p>
+ * @author Miguel de Carvalho Chaves
+ * @version 1.1
+ */
 public class Forca {
     private Palavra palavra;
     private String palavraSecreta;
@@ -139,4 +149,3 @@ public class Forca {
         return logsDaRodada;
     }
 }
-

@@ -3,6 +3,15 @@ import Exceptions.CamposVaziosException;
 import java.security.SecureRandom;
 import java.util.Scanner;
 
+/**
+ * Classe auxiliar para a recuperação de senha
+ * <p>
+ *     Utilizada na Janela de Recuperação de Senha. Verifica se o código enviado pelo email
+ *     do Jogador é o mesmo que o digitado.
+ * </p>
+ * @author Miguel de Carvalho Chaves
+ * @version 1.0
+ */
 public class RecuperacaoDeSenha {
     private String codigo;
 

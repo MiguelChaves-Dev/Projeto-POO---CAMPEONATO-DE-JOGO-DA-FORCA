@@ -1,3 +1,11 @@
+/**
+ * Representa um Historico dos Palpites de o Jogador fez durante uma Partida
+ * <p>
+ *     Serve para armazenar os palpites certos e errados de um Jogador durante uma partida.
+ * </p>
+ * @author Miguel de Carvalho Chaves
+ * @version 1.0
+ */
 public class HistoricoPalpites {
     private char letra;
     private boolean acertou;

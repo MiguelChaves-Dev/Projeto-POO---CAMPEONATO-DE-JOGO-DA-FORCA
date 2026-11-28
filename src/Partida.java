@@ -1,6 +1,14 @@
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-
+/**
+ * Representa uma Partida no Programa
+ * <p>
+ *     Serve para armazenar todas as informações de uma partida, para que todas essas
+ *     informações sejam utilizadas na visualização das estatísticas do jogador.
+ * </p>
+ * @author Miguel de Carvalho Chaves
+ * @version 1.0
+ */
 public class Partida {
     private LocalDateTime dataHora;
     private boolean competitiva;
