@@ -1,12 +1,20 @@
 import Exceptions.CamposVaziosException;
 import Exceptions.ContaRepetidaException;
 import Exceptions.EmailInvalidoException;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+/**
+ * Representa o cadastro dos jogadores
+ * <p>
+ *     Serve para cadastrar os jogadores, ele pede as informacoes do jogador e
+ *     manda para a central de informacoes.
+ * </p>
+ * @author Cladiedson Klebson Santos da Silva
+ * @version 1.0
+ */
 public class JanelaCadastroUsuario extends LayoutJanela{
     private JTextField txtLogin;
     private JTextField txtEmail;

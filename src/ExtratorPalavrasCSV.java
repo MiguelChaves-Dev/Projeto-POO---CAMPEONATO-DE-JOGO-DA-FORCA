@@ -8,9 +8,10 @@ import java.io.IOException;
 /**
  * Representa a importacao de palavras de um arquivo CSV
  * <p>
- *     Serve para fazer o login dos usuarios, adms e tambem tem um botao
- *     que pode voltar para fazer o cadastro do usuario e tambem o bota
- *     de recuperar conta
+ *     Serve para importar palavras de uma arquivo CSV, retorna um relatorio
+ *     ao final do programa, falando quantas linhas foram aceitas e quantas nao
+ *     foram aceitas, caso alguma nao for aceita, tambem retorna o porque nao foi
+ *     aceita
  * </p>
  * @author Cladiedson Klebson Santos da Silva
  * @version 1.0

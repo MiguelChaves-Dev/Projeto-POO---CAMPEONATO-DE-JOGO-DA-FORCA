@@ -90,7 +90,7 @@ public class JanelaLogin extends LayoutJanela{
         btRecuperar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 dispose();
-                new JanelaRecuperarSenhaEMAIL(); // entra em uma janela de recuperar senha
+                new JanelaRecuperarSenhaEMAIL(); // entra em uma janela de recuperar senha por email
             }
         });
         add(btRecuperar);

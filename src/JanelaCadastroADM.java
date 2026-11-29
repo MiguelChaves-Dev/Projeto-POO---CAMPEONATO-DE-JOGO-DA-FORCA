@@ -1,16 +1,23 @@
 import Exceptions.CamposVaziosException;
 import Exceptions.ContaRepetidaException;
 import Exceptions.EmailInvalidoException;
-
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
-
 import static com.itextpdf.text.xml.xmp.DublinCoreProperties.setTitle;
 
+/**
+ * Representa o cadastro obrigatorio do ADM
+ * <p>
+ *     vai ser a janela inicia obrigatorio, a primeira vez que entrar e
+ *     cadastrar o adm, na segunda vez n vai precisar cadastrar novamente
+ * </p>
+ * @author Cladiedson Klebson Santos da Silva
+ * @version 1.0
+ */
 public class JanelaCadastroADM extends LayoutJanela{
     private JTextField txtLogin;
     private JTextField txtEmail;

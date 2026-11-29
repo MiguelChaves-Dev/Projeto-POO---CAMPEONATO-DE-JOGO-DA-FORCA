@@ -8,6 +8,15 @@ import com.itextpdf.text.pdf.PdfWriter;
 
 import javax.swing.*;
 
+/**
+ * Representa o gerador de relatorios do sistema
+ * <p>
+ *     Serve para gerar o relatorio em PDF, ele le os jogadores e as palavras
+ *     da central de informacoes e salva tudo no arquivo relatorio.pdf.
+ * </p>
+ * @author Claudiedson Klebson Santos da Silva
+ * @version 1.0
+ */
 
 public class GeradorDeRelatorios {
 	public static String gerarRelatorio(CentralDeInformacoes central) {

@@ -4,7 +4,17 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 import java.io.IOException;
-
+/**
+ * Representa a janela principal do ADM
+ * <p>
+ *     é uma sub-classe da classe principal dos jogadores,
+ *     porem, com alguns botoes exclusivos dos ADMs, como
+ *     gerar relatorio, importar Palavras e a parte das
+ *     estatisticas
+ * </p>
+ * @author Cladiedson Klebson Santos da Silva
+ * @version 1.0
+ */
 public class JanelaPrincipalJogoADM extends JanelaPrincipalJogo {
 
     public JanelaPrincipalJogoADM(Jogador j) {

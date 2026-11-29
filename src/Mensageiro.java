@@ -9,6 +9,16 @@ import java.io.File;
 import javax.activation.DataHandler;
 import javax.activation.FileDataSource;
 
+/**
+ * Representa o envio de e-mails do sistema
+ * <p>
+ *     Serve para enviar e-mails aos jogadores pelo Gmail, tanto mensagens de
+ *     texto simples quanto e-mails com o relatorio em PDF anexado.
+ * </p>
+ * @author Claudiedson Klebson Santos da Silva
+ * @version 1.0
+ */
+
 public class Mensageiro {
 
     private static final String REMETENTE = "campeonatodeforca.ifpb@gmail.com";
