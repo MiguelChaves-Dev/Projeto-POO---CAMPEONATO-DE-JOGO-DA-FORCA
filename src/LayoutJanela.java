@@ -18,7 +18,6 @@ public class LayoutJanela extends JFrame {
         setResizable(false);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
     }
-
     //Layout de Janelas estilo pop-up
     public LayoutJanela(String titulo, int width, int height){
         configurar(titulo, width, height);
