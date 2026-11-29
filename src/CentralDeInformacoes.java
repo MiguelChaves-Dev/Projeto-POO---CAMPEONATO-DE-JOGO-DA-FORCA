@@ -18,8 +18,10 @@ public class CentralDeInformacoes {
     ArrayList<Palavra> palavras = new ArrayList<Palavra>();
     ArrayList<Partida> partidas = new ArrayList<Partida>();
 
-
-    //Adiciona um objeto do tipo Partida na Central de Informações podendo salva-la
+    /**
+     * @param p - Representa a Partida que será salva na Central.
+     * @return false quando a partida não pode ser salva e true quando ela é salva.
+     */
     public boolean adicionarPartida(Partida p){
         for(int i = 0; i < partidas.size(); i++){
             if(partidas.get(i).equals(p)){
@@ -40,7 +42,10 @@ public class CentralDeInformacoes {
         return jogadores;
     }
 
-    //Adiciona um objeto do tipo Jogador na Central de Informações podendo salva-lo
+    /**
+     * @param j - Representa o jogador a ser salvo na Central.
+     * @return false quando o jogador não pode ser salvo e true quando ele é salvo.
+     */
     public boolean adicionarJogador(Jogador j) {
         for(int i = 0; i < jogadores.size();i++) {
             if (jogadores.get(i).getEmail().equalsIgnoreCase(j.getEmail()) || jogadores.get(i).getLogin().equalsIgnoreCase(j.getLogin())) {
@@ -51,12 +56,24 @@ public class CentralDeInformacoes {
         return true;
     }
 
-    //Método utilizado na função de recuperação de senha, basicamente troca a senha do jogador selecionado
+    /**
+     * Troca a senha do Jogador indicado por uma nova.
+     * @param j - Representa o Jogador que a senha será alterada.
+     * @param senha - Representa a nova senha que será salva no Jogador.
+     * @throws CamposVaziosException - É uma excessão que é lançada quando os campos estão vazios.
+     */
     public void trocarSenhaJogador(Jogador j, String senha) throws CamposVaziosException {
         recuperarJogadorPorEmail(j.getEmail()).setSenha(senha);
     }
 
-    //Retorna um Jogador salvo na Central caso o login e senha sejam iguais
+    /**
+     * Retorna um Jogador salvo na Central caso o login e senha sejam iguais.
+     * @param login - Login do Jogador.
+     * @param senha - Senha do jogador.
+     * @return um objeto da classe Jogador que representa o jogador logado.
+     * @throws ContaNaoEncontradaException - É uma excessão que é lançada quando não é encontrado um Jogador com o mesmo login e senha.
+     * @throws CamposVaziosException - É uma excessão que é lançada quando os campos estão vazios.
+     */
     public Jogador recuperarJogadorPorLogin(String login, String senha) throws ContaNaoEncontradaException, CamposVaziosException {
         if(login.isBlank() ||  senha.isBlank()){
             throw new CamposVaziosException();
@@ -69,7 +86,13 @@ public class CentralDeInformacoes {
         throw new ContaNaoEncontradaException();
     }
 
-    //Retorna um Jogador salvo na Central caso o email seja igual
+    /**
+     * Retorna um Jogador salvo na Central caso o email seja igual
+     * @param email - Email do Jogador
+     * @return um objeto da classe Jogador que representa o jogador logado.
+     * @throws ContaNaoEncontradaException - É uma excessão que é lançada quando não é encontrado um Jogador com o mesmo email.
+     * @throws CamposVaziosException - É uma excessão que é lançada quando os campos estão vazios.
+     */
     public Jogador recuperarJogadorPorEmail(String email) throws ContaNaoEncontradaException, CamposVaziosException {
         if(email.isBlank()){
             throw new CamposVaziosException();
@@ -87,6 +110,11 @@ public class CentralDeInformacoes {
         return palavras;
     }
 
+    /**
+     * Adiciona uma palavra na Central.
+     * @param p - Representa a palavra que será salva na Central.
+     * @return @return false quando a palavra não pode ser salva e true quando ela é salva.
+     */
     public boolean adicionarPalavra(Palavra p){
         for(int i = 0; i < palavras.size();i++){
             if(palavras.get(i).getPalavra().equals(p.getPalavra())){
@@ -97,7 +125,14 @@ public class CentralDeInformacoes {
         return true;
     }
 
-    //Sorteia uma das palavras cadastradas no arraylist de palavras para o jogo, caso o jogador ja tenha jogado essa palavra ele lança um erro para não dar continuidade a partida
+    /**
+     * Sorteia uma das palavras cadastradas no arraylist de palavras para o jogo, caso o jogador ja tenha jogado essa palavra ele lança um erro para não dar continuidade a partida.
+     * @param j - Representa o Jogador.
+     * @param d - Representa a Dificudade escolhida.
+     * @return um objeto do tipo Palavra.
+     * @throws PalavrasIndisponiveisException - É uma excessão que é lançada quando não há mais palavras disponíveis no banco.
+     * @throws CamposVaziosException - É uma excessão que é lançada quando os campos estão vazios.
+     */
     public Palavra sortearPalavra(Jogador j, Dificuldade d) throws PalavrasIndisponiveisException, CamposVaziosException {
         Jogador jogadorAtual = recuperarJogadorPorEmail(j.getEmail());
         if (jogadorAtual == null) {
@@ -123,6 +158,15 @@ public class CentralDeInformacoes {
         return disponiveis.get(indiceSorteado);
     }
 
+    /**
+     * Sorteia uma das palavras cadastradas no arraylist de palavras para o jogo, caso o jogador ja tenha jogado essa palavra ele lança um erro para não dar continuidade a partida.
+     * @param j1 - Representa o Jogador Um.
+     * @param j2 - Representa o Jogador Dois.
+     * @param d - Representa a Dificudade escolhida.
+     * @return um objeto do tipo Palavra.
+     * @throws PalavrasIndisponiveisException - É uma excessão que é lançada quando não há mais palavras disponíveis no banco.
+     * @throws CamposVaziosException - É uma excessão que é lançada quando os campos estão vazios.
+     */
     public ArrayList<Palavra> sortearPalavrasCompetitivo(Jogador j1, Jogador j2, Dificuldade d) throws PalavrasIndisponiveisException, CamposVaziosException {
         Jogador jog1 = recuperarJogadorPorEmail(j1.getEmail());
         Jogador jog2 = recuperarJogadorPorEmail(j2.getEmail());
