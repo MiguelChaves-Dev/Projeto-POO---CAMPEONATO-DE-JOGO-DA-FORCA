@@ -8,7 +8,8 @@ public class LayoutJanela extends JFrame {
     }
     public void configurar(String titulo){
         setTitle(titulo);
-        ImageIcon icone = new ImageIcon("Logo 64.png");
+        java.net.URL imgURL = getClass().getResource("/Resources/Logo 64.png");
+        ImageIcon icone = new ImageIcon(imgURL);
         setIconImage(icone.getImage());
         getContentPane().setPreferredSize(new Dimension(1280,720));
         pack();
@@ -24,7 +25,8 @@ public class LayoutJanela extends JFrame {
     }
     public void configurar(String titulo, int width, int height){
         setTitle(titulo);
-        ImageIcon icone = new ImageIcon("Logo 64.png");
+        java.net.URL imgURL = getClass().getResource("/Resources/Logo 64.png");
+        ImageIcon icone = new ImageIcon(imgURL);
         setIconImage(icone.getImage());
         getContentPane().setPreferredSize(new Dimension(width,height));
         pack();
