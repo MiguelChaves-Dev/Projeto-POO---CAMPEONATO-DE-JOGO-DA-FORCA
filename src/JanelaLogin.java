@@ -1,11 +1,22 @@
 import Exceptions.CamposVaziosException;
 import Exceptions.ContaNaoEncontradaException;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+/**
+ * Faz o login dos usuarios
+ * <p>
+ *     Serve para fazer o login dos usuarios, adms e tambem tem um botao
+ *     que pode voltar para fazer o cadastro do usuario e tambem o bota
+ *     de recuperar conta.
+ *     diferencia os usuarios, se for adm, vai para a janela de adm, caso nao,
+ *     vai para a janela de jogador normal
+ * </p>
+ * @author Cladiedson Klebson Santos da Silva
+ * @version 1.0
+ */
 public class JanelaLogin extends LayoutJanela{
     private JTextField txtLogin;
     private JPasswordField txtSenha;
@@ -68,7 +79,7 @@ public class JanelaLogin extends LayoutJanela{
         btNovoCadastro.addActionListener(new ActionListener(){
             public void actionPerformed(ActionEvent e){
                 dispose();
-                new JanelaCadastroUsuario();
+                new JanelaCadastroUsuario(); // entra na janela de cadastro de usuario
             }
         });
         add(btNovoCadastro);
@@ -79,7 +90,7 @@ public class JanelaLogin extends LayoutJanela{
         btRecuperar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 dispose();
-                new JanelaRecuperarSenhaEMAIL();
+                new JanelaRecuperarSenhaEMAIL(); // entra em uma janela de recuperar senha
             }
         });
         add(btRecuperar);
@@ -93,13 +104,13 @@ public class JanelaLogin extends LayoutJanela{
                 CentralDeInformacoes central = persistencia.recuperarCentral();
                 String login = txtLogin.getText();
                 String senha = new String(txtSenha.getPassword());
-                try{
+                try{ // vai diferenciar os usuarios, se é ADM ou jogador
                     jogador = central.recuperarJogadorPorLogin(login, senha);
                     dispose();
                     if(jogador.getIsADM()==true){
-                        new JanelaPrincipalJogoADM(jogador);
+                        new JanelaPrincipalJogoADM(jogador); //vai para a janela principal de ADM
                     } else{
-                        new JanelaPrincipalJogo(jogador);
+                        new JanelaPrincipalJogo(jogador); //vai para a janela principal de jogador
                     }
                 } catch (ContaNaoEncontradaException | CamposVaziosException ex){
                     JOptionPane.showMessageDialog(null, ex.getMessage(),"Atenção", JOptionPane.WARNING_MESSAGE);
